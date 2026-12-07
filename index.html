@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Iviana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bloqueado">
+
+  <!-- Bienvenida -->
+  <div id="bienvenida" class="bienvenida">
+    <div class="bienvenida__corazon">♥</div>
+    <p class="bienvenida__texto" data-txt="bienvenida.texto"></p>
+    <button id="btnAbrir" class="btn" data-txt="bienvenida.boton"></button>
+  </div>
+
+  <div class="progreso"><span id="progresoBarra"></span></div>
+  <button id="btnMusica" class="btn-musica" aria-label="Música" hidden>♪</button>
+  <audio id="audio" loop></audio>
+
+  <!-- PORTADA -->
+  <header class="portada">
+    <div class="portada__foto" id="portadaFoto"></div>
+    <div class="portada__velo"></div>
+    <div class="corazones" id="corazones"></div>
+    <div class="portada__contenido">
+      <p class="portada__antes" data-txt="portada.antes"></p>
+      <h1 class="script portada__nombre" data-txt="ella"></h1>
+      <h2 class="portada__titulo" data-txt="portada.titulo"></h2>
+      <p class="portada__sub" data-txt="portada.subtitulo"></p>
+    </div>
+    <div class="scroll-hint"><span></span>Desliza hacia abajo</div>
+  </header>
+
+  <!-- CONTADOR -->
+  <section class="seccion contador">
+    <p class="etiqueta revelar" data-txt="contador.etiqueta"></p>
+    <div class="contador__grid revelar">
+      <div><b id="cDias">0</b><span>días</span></div>
+      <div><b id="cHoras">0</b><span>horas</span></div>
+      <div><b id="cMin">0</b><span>minutos</span></div>
+      <div><b id="cSeg">0</b><span>segundos</span></div>
+    </div>
+    <p class="contador__nota revelar" data-txt="contador.nota"></p>
+  </section>
+
+  <!-- CÓMO EMPEZÓ -->
+  <section class="seccion inicio">
+    <div class="inicio__fotos">
+      <div class="polaroid inicio__f1 revelar desde-izq" data-parallax="-0.06">
+        <div class="ph" data-foto="comoEmpezo.foto"></div>
+        <p class="script polaroid__pie" data-txt="ella"></p>
+      </div>
+    </div>
+    <div class="inicio__texto">
+      <p class="etiqueta revelar">Capítulo uno</p>
+      <h2 class="titulo revelar" data-txt="comoEmpezo.titulo"></h2>
+      <div id="inicioParrafos"></div>
+    </div>
+  </section>
+
+  <!-- SIN DECIRLO: texto que se ilumina al bajar -->
+  <section class="sin-decirlo" id="sinDecirlo">
+    <div class="sin-decirlo__sticky">
+      <p class="etiqueta" data-txt="sinDecirlo.etiqueta"></p>
+      <p class="sin-decirlo__texto" id="sinDecirloTexto"></p>
+    </div>
+  </section>
+
+  <!-- LÍNEA DE TIEMPO -->
+  <section class="seccion tiempo">
+    <p class="etiqueta revelar centro">Nuestros recuerdos</p>
+    <h2 class="titulo revelar centro">Una historia en dos capítulos</h2>
+    <div class="tiempo__lista" id="tiempoLista">
+      <div class="tiempo__linea"><span id="tiempoRelleno"></span></div>
+    </div>
+  </section>
+
+  <!-- COSAS QUE NOS DELATAN (horizontal) -->
+  <section class="horizontal" id="horizontal">
+    <div class="horizontal__sticky">
+      <h2 class="titulo horizontal__titulo" data-txt="delatan.titulo"></h2>
+      <div class="horizontal__pista" id="pista"></div>
+    </div>
+  </section>
+
+  <!-- FRASE -->
+  <section class="frase">
+    <div class="frase__bg" data-parallax="0.25"></div>
+    <blockquote class="revelar">
+      <p data-txt="frase.texto"></p>
+      <cite data-txt="frase.autor"></cite>
+    </blockquote>
+  </section>
+
+  <!-- CANCIONES QUE ME RECUERDAN A TI -->
+  <section class="seccion cancion">
+    <p class="etiqueta revelar centro" data-txt="canciones.etiqueta"></p>
+    <h2 class="titulo revelar centro" data-txt="canciones.titulo"></h2>
+    <div class="cancion__grid">
+      <div class="cancion__caja revelar">
+        <div class="cancion__icono" aria-hidden="true">🌹</div>
+        <h3 class="cancion__titulo" data-txt="canciones.fondo.titulo"></h3>
+        <p class="cancion__sub" data-txt="canciones.fondo.artista"></p>
+        <p class="cancion__texto" data-txt="canciones.fondo.texto"></p>
+        <button class="btn cancion__btn" id="btnFondo" hidden>▶ Escucharla</button>
+      </div>
+      <div class="cancion__caja revelar" style="--d:0.15s">
+        <div class="cancion__dangos" aria-hidden="true"><span>🍡</span><span>🍡</span><span>🍡</span></div>
+        <h3 class="cancion__titulo" data-txt="canciones.dango.titulo"></h3>
+        <p class="cancion__sub" data-txt="canciones.dango.artista"></p>
+        <p class="cancion__texto" data-txt="canciones.dango.texto"></p>
+        <button class="btn cancion__btn" id="btnCancion" hidden>▶ Escucharla</button>
+      </div>
+    </div>
+    <p class="cancion__nota revelar" data-txt="canciones.nota"></p>
+  </section>
+
+  <!-- ÁLBUM -->
+  <section class="seccion collage">
+    <p class="etiqueta revelar centro">Pedacitos de nosotros</p>
+    <h2 class="titulo revelar centro" data-txt="collage.titulo"></h2>
+    <div class="collage__grid" id="collage"></div>
+  </section>
+
+  <!-- RAZONES -->
+  <section class="seccion razones">
+    <p class="etiqueta revelar centro">Toca cada tarjeta</p>
+    <h2 class="titulo revelar centro">Razones por las que te amo</h2>
+    <div class="razones__grid" id="razones"></div>
+  </section>
+
+  <!-- PROMESAS -->
+  <section class="seccion promesas">
+    <p class="etiqueta revelar centro">De mí para ti</p>
+    <h2 class="titulo revelar centro" data-txt="promesas.titulo"></h2>
+    <ol class="promesas__lista" id="promesas"></ol>
+  </section>
+
+  <!-- CARTA -->
+  <section class="seccion carta">
+    <p class="etiqueta revelar centro">Tienes un mensaje</p>
+    <h2 class="titulo revelar centro">Una carta para ti</h2>
+    <div class="sobre revelar" id="sobre" role="button" tabindex="0" aria-label="Abrir carta">
+      <div class="sobre__atras"></div>
+      <div class="sobre__hoja">
+        <p class="script hoja__saludo" data-txt="carta.saludo"></p>
+        <div id="cartaParrafos"></div>
+        <p class="hoja__firma"><span data-txt="carta.firma"></span><br /><span class="script" data-txt="el"></span></p>
+      </div>
+      <div class="sobre__frente"></div>
+      <div class="sobre__solapa"></div>
+      <div class="sobre__sello">♥</div>
+    </div>
+    <p class="sobre__ayuda" id="sobreAyuda">Toca el sobre para abrirlo</p>
+  </section>
+
+  <!-- ANTES DE PREGUNTAR + PREGUNTA -->
+  <section class="pregunta" id="pregunta">
+    <div class="pregunta__antes">
+      <p class="etiqueta revelar centro">Antes de terminar</p>
+      <h2 class="titulo revelar centro" data-txt="antesDePreguntar.titulo"></h2>
+      <div id="antesParrafos"></div>
+    </div>
+    <div class="pregunta__caja revelar">
+      <div class="pregunta__anillo">💍</div>
+      <h2 class="script pregunta__texto" data-txt="pregunta.texto"></h2>
+      <p class="pregunta__aclaracion" data-txt="pregunta.aclaracion"></p>
+      <div class="pregunta__botones" id="botones">
+        <button class="btn btn-si" id="btnSi" data-txt="pregunta.si"></button>
+        <button class="btn-no" id="btnNo" data-txt="pregunta.no"></button>
+      </div>
+      <p class="pregunta__nota" id="notaNo"></p>
+    </div>
+  </section>
+
+  <footer class="final">
+    <p class="script final__te-amo">Te amo</p>
+    <p class="final__nombres"><span data-txt="el"></span> &amp; <span data-txt="ella"></span></p>
+    <p class="final__desde">desde el <span id="fechaTexto"></span>, y para siempre</p>
+  </footer>
+
+  <!-- Respuesta: ¡Lo sabía! -->
+  <div class="respuesta" id="respuesta" hidden>
+    <div class="respuesta__caja">
+      <div class="respuesta__corazon">💜</div>
+      <h2 class="script respuesta__titulo" data-txt="respuesta.titulo"></h2>
+      <p class="respuesta__texto" data-txt="respuesta.texto"></p>
+      <p class="respuesta__fecha" id="respuestaFecha"></p>
+      <p class="script respuesta__firma" data-txt="respuesta.firma"></p>
+      <button class="btn" id="respuestaCerrar">Seguir viendo 💜</button>
+    </div>
+  </div>
+
+  <!-- Visor de fotos -->
+  <div class="visor" id="visor" hidden>
+    <button class="visor__cerrar" id="visorCerrar" aria-label="Cerrar">×</button>
+    <button class="visor__nav visor__prev" id="visorPrev" aria-label="Anterior">‹</button>
+    <figure>
+      <img id="visorImg" alt="" />
+      <figcaption id="visorTxt"></figcaption>
+    </figure>
+    <button class="visor__nav visor__next" id="visorNext" aria-label="Siguiente">›</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
