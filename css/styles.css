@@ -633,3 +633,15 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .cancion__grid .cancion__btn { margin-top: auto; }
 .cancion__nota { text-align: center; margin-top: 2rem; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.3rem; color: var(--lavanda); }
 @media (max-width: 700px) { .cancion__grid { grid-template-columns: 1fr; } }
+
+/* ============ Evitar barra horizontal ============ */
+/* Lo que late (scale) solo ocupa el ancho de su contenido, para no salirse de la pantalla */
+html { overflow-x: clip; }
+.final__te-amo,
+.bienvenida__corazon,
+.pregunta__anillo,
+.respuesta__corazon,
+.cancion__icono { display: inline-block; }
+.final__te-amo { display: block; width: fit-content; margin: 0 auto; }
+.pregunta__anillo,
+.respuesta__corazon { display: block; width: fit-content; margin-inline: auto; }
